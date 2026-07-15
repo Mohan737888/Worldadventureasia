@@ -1,17 +1,17 @@
-import Hero from "../components/Hero";
-import Services from "../components/Services";
-import Stats from "../components/Stats";
+import PageMeta from "../components/PageMeta";
+import Home from "../components/Home";
 
-function Home() {
+export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Services />
-      <Stats />
+      <PageMeta
+        title="World-Class Adventure Parks"
+        description="Zipline Asia designs and builds Zip Lines, Rope Courses, Climbing Walls and Adventure Parks across India with international safety standards. Trusted by resorts, schools and tourism destinations."
+        canonical="https://zipline-asia.com/"
+      />
+      <main id="main-content">
+        <Home />
+      </main>
     </>
   );
 }
-
-export default Home;
-
-

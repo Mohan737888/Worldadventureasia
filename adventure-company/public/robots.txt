@@ -1,0 +1,7 @@
+# robots.txt — Zipline Asia
+# https://zipline-asia.com
+
+User-agent: *
+Allow: /
+
+Sitemap: https://zipline-asia.com/sitemap.xml

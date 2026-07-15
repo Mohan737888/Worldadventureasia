@@ -1,13 +1,15 @@
-import Navbar from "./Navbar";
-import Hero from "./Hero";
+import Hero     from "./Hero";
+import Services  from "./Services";
+import Stats     from "./Stats";
+import Footer    from "./Footer";
 
-function Home() {
+export default function Home() {
   return (
     <>
-      <Navbar />
       <Hero />
+      <Services />
+      <Stats />
+      <Footer />
     </>
   );
 }
-
-export default Home;

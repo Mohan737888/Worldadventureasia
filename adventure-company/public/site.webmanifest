@@ -1,0 +1,17 @@
+{
+  "name": "Zipline Asia — Adventure Parks",
+  "short_name": "Zipline Asia",
+  "description": "World-class adventure park design, manufacturing and installation across India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020818",
+  "theme_color": "#ff7a00",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,105 +1,208 @@
-import towers from "../assets/towers.png";
-import  climbing from "../assets/climbing.png";
-import KidsAdventurepark from "../assets/KidsAdventurepark.png";
-import Netcourse from "../assets/Netcourse.png";
-import Ropecourse from "../assets/Ropecourse.png";
-import Zipline from "../assets/Zipline.png";
+import { useCallback } from "react";
+import { FaArrowRight } from "react-icons/fa";
+import PageMeta from "../components/PageMeta";
+import towersWebp          from "../assets/towers.webp";
+import climbingWebp        from "../assets/climbing.webp";
+import KidsAdventureparkWebp from "../assets/KidsAdventurepark.webp";
+import NetcourseWebp       from "../assets/Netcourse.webp";
+import RopecourseWebp      from "../assets/Ropecourse.webp";
+import ZiplineWebp         from "../assets/Zipline.webp";
+
+/* ── Static data — outside component so no re-creation on render ── */
+const products = [
+  {
+    title: "Zip Line",
+    image: ZiplineWebp,
+    desc:  "Professional zip line systems engineered for resorts, adventure parks and tourism destinations.",
+    tag:   "Most Popular",
+    w: 480, h: 300,
+  },
+  {
+    title: "Rope Course",
+    image: RopecourseWebp,
+    desc:  "High Rope & Low Rope Courses designed to international standards for all age groups.",
+    tag:   null,
+    w: 480, h: 300,
+  },
+  {
+    title: "Climbing Wall",
+    image: climbingWebp,
+    desc:  "Indoor & Outdoor climbing walls for all skill levels — from beginner to advanced.",
+    tag:   null,
+    w: 480, h: 300,
+  },
+  {
+    title: "Adventure Tower",
+    image: towersWebp,
+    desc:  "Multi-activity towers featuring climbing, rappelling, suspension bridges and net obstacles.",
+    tag:   null,
+    w: 480, h: 300,
+  },
+  {
+    title: "Kids Adventure Park",
+    image: KidsAdventureparkWebp,
+    desc:  "Safe, exciting adventure structures specially engineered and certified for children.",
+    tag:   "Family Favourite",
+    w: 480, h: 300,
+  },
+  {
+    title: "Net Course",
+    image: NetcourseWebp,
+    desc:  "Sky nets, suspension bridges and aerial obstacle courses for a unique aerial adventure.",
+    tag:   null,
+    w: 480, h: 300,
+  },
+];
 
 export default function Products() {
-  const products = [
-
-    {
-      title: "Zip Line",
-      image : Zipline,
-      desc: "Professional zip line systems for resorts and adventure parks."
-    },
-    {
-      title: "Rope Course",
-      image : Ropecourse,
-      desc: "High Rope & Low Rope Courses designed to international standards."
-    },
-    {
-      title: "Climbing Wall",
-      image : climbing,
-      desc: "Indoor & Outdoor climbing walls for all skill levels."
-    },
-    {
-      title: "Adventure Tower",
-      image: towers,
-      desc: "Multi-activity towers with climbing, rappelling and bridges."
-        
-    },
-    {
-      title: "Kids Adventure Park",
-        image: KidsAdventurepark,
-      desc: "Safe adventure structures specially designed for children."
-    },
-    {
-      title: "Net Course",
-        image: Netcourse,
-      desc: "Sky nets, suspension bridges and aerial obstacles."
-    }
-  ];
-
   return (
-    <div className="min-h-screen bg-slate-950 text-white pt-28">
+    <>
+      <PageMeta
+        title="Adventure Products"
+        description="Premium adventure equipment: Zip Lines, Rope Courses, Climbing Walls, Adventure Towers, Kids Parks and Net Courses — engineered for safety, durability and unforgettable experiences."
+        canonical="https://zipline-asia.com/products"
+      />
 
-      {/* Hero */}
+      <div className="page-wrapper">
 
-      <section className="text-center py-20">
+        {/* ── Page Hero ── */}
+        <section className="page-hero" aria-labelledby="products-hero-heading">
+          <span className="section-label" aria-hidden="true">Our Range</span>
+          <h1 id="products-hero-heading">
+            Adventure{" "}
+            <span style={{ color: "var(--color-orange)" }}>Products</span>
+          </h1>
+          <p style={{ marginTop: "1rem" }}>
+            Premium adventure equipment engineered for safety,
+            durability and unforgettable experiences.
+          </p>
+        </section>
 
-        <h1 className="text-6xl font-bold">
-          Our Adventure Products
-        </h1>
-
-        <p className="text-gray-400 mt-6 text-xl max-w-3xl mx-auto">
-          Premium adventure equipment engineered for safety,
-          durability and unforgettable experiences.
-        </p>
-
-      </section>
-
-      {/* Products */}
-
-      <section className="max-w-7xl mx-auto px-8 pb-20">
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-          {products.map((item, index) => (
-
+        <main id="main-content">
+          {/* ── Products Grid ── */}
+          <section
+            style={{ padding: "var(--section-py) var(--section-px)" }}
+            aria-label="Products catalogue"
+          >
             <div
-              key={index}
-              className="bg-slate-900 rounded-3xl p-8 hover:scale-105 duration-300 border border-slate-700 hover:border-orange-500"
+              style={{
+                maxWidth: "var(--container)",
+                margin: "0 auto",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
+                gap: "clamp(1rem, 2.5vw, 1.75rem)",
+              }}
             >
+              {products.map((item) => (
+                <article
+                  key={item.title}
+                  className="premium-card"
+                  style={{ padding: 0, overflow: "hidden", gap: 0 }}
+                  aria-label={item.title}
+                >
+                  {/* Product Image */}
+                  <div
+                    style={{
+                      position: "relative",
+                      width: "100%",
+                      aspectRatio: "16 / 10",
+                      overflow: "hidden",
+                      flexShrink: 0,
+                    }}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      width={item.w}
+                      height={item.h}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        display: "block",
+                        transition: "transform 0.5s cubic-bezier(0.4,0,0.2,1)",
+                      }}
+                      onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.06)"; }}
+                      onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
+                    />
+                    {item.tag && (
+                      <span
+                        aria-label={item.tag}
+                        style={{
+                          position: "absolute",
+                          top: "0.875rem",
+                          left: "0.875rem",
+                          background: "var(--color-orange)",
+                          color: "#fff",
+                          fontSize: "var(--font-xs)",
+                          fontWeight: 700,
+                          letterSpacing: "0.06em",
+                          textTransform: "uppercase",
+                          padding: "0.3rem 0.75rem",
+                          borderRadius: "var(--radius-full)",
+                        }}
+                      >
+                        {item.tag}
+                      </span>
+                    )}
+                  </div>
 
-              <div className="h-48 rounded-2xl mb-6 overflow-hidden">
-  <img
-    src={item.image}
-    alt={item.title}
-    className="w-full h-full object-cover"
-  />
-</div>
+                  {/* Card Body */}
+                  <div
+                    style={{
+                      padding: "clamp(1.25rem, 3vw, 1.75rem)",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "0.75rem",
+                      flex: 1,
+                    }}
+                  >
+                    <h2
+                      style={{
+                        fontSize: "var(--font-h4)",
+                        fontWeight: 800,
+                        color: "var(--color-white)",
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {item.title}
+                    </h2>
 
-              <h2 className="text-3xl font-bold">
-                {item.title}
-              </h2>
+                    <p
+                      style={{
+                        color: "var(--color-text-muted)",
+                        fontSize: "var(--font-body)",
+                        lineHeight: 1.7,
+                        flex: 1,
+                      }}
+                    >
+                      {item.desc}
+                    </p>
 
-              <p className="text-gray-400 mt-4">
-                {item.desc}
-              </p>
-
-              <button className="mt-8 bg-orange-500 px-6 py-3 rounded-xl hover:bg-orange-600">
-                View Details
-              </button>
-
+                    <a
+                      href="/contact"
+                      className="btn btn-primary"
+                      style={{
+                        marginTop: "auto",
+                        fontSize: "var(--font-sm)",
+                        padding: "0.75rem 1.5rem",
+                        alignSelf: "flex-start",
+                      }}
+                      aria-label={`Get a quote for ${item.title}`}
+                    >
+                      Get a Quote
+                      <FaArrowRight size={12} aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
+          </section>
+        </main>
 
-          ))}
-
-        </div>
-
-      </section>
-
-    </div>
+      </div>
+    </>
   );
 }
