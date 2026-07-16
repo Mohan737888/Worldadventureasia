@@ -2,7 +2,7 @@
    Stats Section — Responsive statistics bar
    ===================================================================== */
 
-.stats-section {
+.Stats-section {
   padding-block: clamp(3rem, 7vw, 5.5rem);
   padding-inline: var(--section-px);
   background: linear-gradient(
@@ -16,7 +16,7 @@
   overflow: hidden;
 }
 
-.stats-section::before {
+.Stats-section::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -28,7 +28,7 @@
   pointer-events: none;
 }
 
-.stats-inner {
+.Stats-inner {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -91,14 +91,14 @@
 
 /* ── 4-column on desktop ───────────────────────────────────────────── */
 @media (min-width: 768px) {
-  .stats-inner {
+  .Stats-inner {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
 /* ── Full-width on very small mobile ───────────────────────────────── */
 @media (max-width: 360px) {
-  .stats-inner {
+  .Stats-inner {
     grid-template-columns: 1fr;
   }
 }

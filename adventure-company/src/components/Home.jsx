@@ -1,6 +1,6 @@
 import Hero     from "./Hero";
 import Services  from "./Services";
-import Stats     from "./Stats";
+import stats     from "./stats";
 import Footer    from "./Footer";
 
 export default function Home() {
