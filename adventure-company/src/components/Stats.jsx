@@ -1,4 +1,4 @@
-import "./stats.css";
+import "./Stats.css";
 
 const statsData = [
   { number: "120+", label: "Projects Delivered" },

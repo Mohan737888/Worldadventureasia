@@ -1,4 +1,3 @@
-import { useCallback } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import PageMeta from "../components/PageMeta";
 import towersWebp          from "../assets/towers.webp";
