@@ -54,7 +54,7 @@ const projects = [
 ];
 
  const statsBar = [
-   { number: "150+", label: "Projects Delivered" },
+   { number: "120+", label: "Projects Delivered" },
   { number: "13+",  label: "States Covered"     },
    { number: "18+",  label: "Years Experience"    },
   { number: "100%", label: "Safety Focused"      },
